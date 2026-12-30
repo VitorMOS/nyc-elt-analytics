@@ -26,12 +26,6 @@ O pipeline organiza os dados em quatro etapas lógicas dentro do banco de dados:
 ### Grão da Tabela Fato (`fact_trips`)
 
 * **Granularidade:** Cada linha na `fact_trips` representa **uma corrida individual válida** realizada por um táxi amarelo em Nova York durante os primeiros 4 meses do ano de 2022.
-* **Justificativa:** Manter o grão atômico (sem pré-agregação) permite calcular métricas derivadas com precisão — como ticket médio, receita por milha, duração média de viagem e percentual de gorjeta sobre pagamentos no cartão — sob qualquer corte temporal ou geográfico.
-
-### Camada Semântica (`vw_fact_trips`) para DirectQuery
-
-* No Power BI Desktop, a entidade **`fact_trips`** consome a view **`vw_fact_trips`** criada no PostgreSQL (`03_star_schema.sql`).
-* **Justificativa:** Como o relatório opera em **DirectQuery** sobre dezenas de milhões de linhas, delegar os cálculos de linha (`hora_embarque` e `duracao_minutos`) ao motor do PostgreSQL evita colunas calculadas pesadas no Power Query ou DAX e acelera a renderização dos visuais.
 
 ### Por que Star Schema?
 

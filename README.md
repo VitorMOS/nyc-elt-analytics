@@ -30,9 +30,12 @@ Projeto completo de Engenharia e Análise de Dados construído sobre a base púb
    * Entre as 15 rotas mais movimentadas, trajetos curtos e fluidos dentro do mesmo distrito entregam maior retorno por tempo ocupado: **Upper West Side South → North** (`1,40 km`, ticket `$10,72`) gera **$1,77/min**.
    * Em contrapartida, rotas mais longas em direção ao centro financeiro — como **Upper East Side North → Midtown Center** (`3,18 km`, ticket `$16,24`) — caem para **$1,14/min** devido ao congestionamento.
 
-4. **Assimetria Temporal: Manhattan vs. Aeroportos:**
-   * **Manhattan (Pulso Corporativo e Vida Noturna):** Concentra **15,32% a 15,86%** das corridas diárias às 18h nos dias úteis e apresenta forte pico na madrugada de fim de semana (**8,94%** às 00h de sábado e **10,41%** às 00h de domingo), retraindo cedo no domingo à noite (**6,28%** às 22h).
-   * **Aeroportos (JFK, LaGuardia e Newark):** Operam em ritmo invertido, com baixa atividade na madrugada e pico semanal concentrado no retorno de viagens aos domingos à noite (**14,33%** às 20h e **15,36%** às 22h) e na madrugada de segunda-feira (**9,62%** às 00h).
+4. Comparação Operacional: Manhattan vs. Aeroportos
+
+A matriz cruza a **distribuição horária das corridas ao longo da semana** (% por dia) com a **rentabilidade por minuto** (escala de cor), evidenciando dois perfis distintos de operação:
+
+* **Manhattan (Alta Rotatividade Urbana):** Concentra o volume no horário comercial dos dias úteis e estende a demanda para as madrugadas de sexta e sábado. As corridas são curtas e frequentes, mantendo a rentabilidade por minuto estável ao longo do dia, mas sujeita à perda de eficiência nos horários de maior congestionamento.
+* **Aeroportos — JFK e LaGuardia (Demanda por Janelas de Voo):** Apresenta baixo volume matinal, crescendo a partir do meio-dia até o fim da noite, com destaque no final de semana. Como os trajetos são longos e contam com tarifas fixas/adicionais de aeroporto, entregam maior rentabilidade por minuto — especialmente nas faixas noturnas de trânsito livre.
 
 ---
 
@@ -46,7 +49,7 @@ Projeto completo de Engenharia e Análise de Dados construído sobre a base púb
          │
          ├──► 01_audit.sql       (Verificação de nulos, outliers e consistência de datas)
          ├──► 02_staging.sql     (Filtragem de viagens inválidas e padronização)
-         └──► 03_star_schema.sql (Carga idempotente em Fato e Dimensões)
+         └──► 03_star_schema.sql (Tabela de Fato e Dimensões)
                    │
                    ▼  (DirectQuery + DAX)
         [Power BI Desktop Report]
