@@ -1,0 +1,19 @@
+# Dados brutos e temporários
+data/
+*.parquet
+*.csv
+!docs/taxi_zone_lookup.csv
+
+# Ambiente virtual e cache Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Credenciais e configurações locais
+.env
+*.log
+
+# Arquivos temporários do sistema
+.DS_Store
+Thumbs.db
